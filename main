@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>¡Tenés una sorpresa! ✨</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,500&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-color: #fff5f8;
+      --card-bg: #ffffff;
+      --accent: #e06c9f;
+      --accent-dark: #c24d82;
+      --text-main: #4a3b42;
+      --text-muted: #8c7680;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: radial-gradient(circle at top, #ffe6ef, var(--bg-color));
+      font-family: 'Poppins', sans-serif;
+      color: var(--text-main);
+      padding: 20px;
+      overflow: hidden;
+    }
+
+    .container {
+      background: var(--card-bg);
+      padding: 36px 28px;
+      border-radius: 24px;
+      box-shadow: 0 20px 50px rgba(224, 108, 159, 0.18);
+      text-align: center;
+      max-width: 400px;
+      width: 100%;
+      position: relative;
+      z-index: 2;
+      border: 2px solid #ffd6e5;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #ffe6ef;
+      color: var(--accent-dark);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 50px;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      margin-bottom: 8px;
+      color: var(--accent-dark);
+    }
+
+    .subtitle {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+
+    /* Contenedor de la tarjeta para raspar */
+    .scratch-wrapper {
+      position: relative;
+      width: 100%;
+      height: 170px;
+      border-radius: 16px;
+      overflow: hidden;
+      margin: 0 auto 20px;
+      box-shadow: inset 0 4px 12px rgba(0, 0, 0, 0.08);
+      border: 2px dashed #f5b8d0;
+      background: #fff9fb;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    /* Premio oculto abajo */
+    .prize {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+    }
+
+    .prize-label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .prize-amount {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.7rem;
+      font-weight: 600;
+      color: var(--accent-dark);
+      margin-bottom: 6px;
+    }
+
+    .prize-code {
+      background: #ffe6ef;
+      padding: 4px 12px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      color: var(--text-main);
+    }
+
+    /* Capa superior que se raspa */
+    canvas#scratchCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      cursor: grab;
+      touch-action: none; /* Evita que la pantalla haga scroll al raspar en el celu */
+      transition: opacity 0.6s ease;
+    }
+
+    canvas#scratchCanvas:active {
+      cursor: grabbing;
+    }
+
+    .hint {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      min-height: 20px;
+    }
+
+    .btn-copy {
+      display: none;
+      margin: 14px auto 0;
+      background: var(--accent);
+      color: white;
+      border: none;
+      padding: 10px 22px;
+      border-radius: 50px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    .btn-copy:hover {
+      background: var(--accent-dark);
+      transform: scale(1.04);
+    }
+
+    /* Confeti de fondo */
+    canvas#confettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="confettiCanvas"></canvas>
+
+  <div class="container">
+    <span class="badge">Gift Card Especial</span>
+    <h1>¡Feliz día! ✨</h1>
+    <p class="subtitle">Deslizá el dedo o el mouse por la tarjeta plateada para descubrir tu regalo.</p>
+
+    <div class="scratch-wrapper" id="scratchWrapper">
+      <div class="prize">
+        <span class="prize-label">Vale por</span>
+        <div class="prize-amount">$50.000 en Zara</div>
+        <div class="prize-code" id="giftCode">CODIGO: REGALO-2026</div>
+      </div>
+      <canvas id="scratchCanvas"></canvas>
+    </div>
+
+    <p class="hint" id="hintText">Raspá para ver qué hay abajo...</p>
+    <button class="btn-copy" id="copyBtn" onclick="copyCode()">Copiar código</button>
+  </div>
+
+  <script>
+    const canvas = document.getElementById('scratchCanvas');
+    const ctx = canvas.getContext('2d');
+    const wrapper = document.getElementById('scratchWrapper');
+    const hintText = document.getElementById('hintText');
+    const copyBtn = document.getElementById('copyBtn');
+
+    let isDrawing = false;
+    let isRevealed = false;
+
+    function initScratchCard() {
+      const rect = wrapper.getBoundingClientRect();
+      canvas.width = rect.width;
+      canvas.height = rect.height;
+
+      // Fondo metalizado rosa/plateado
+      const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+      grad.addColorStop(0, '#f3d1dc');
+      grad.addColorStop(0.5, '#e8e8e8');
+      grad.addColorStop(1, '#d9b3c0');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      // Texto sobre la capa de raspado
+      ctx.fillStyle = '#8c6d7a';
+      ctx.font = '600 18px Poppins, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('✨ RASPÁ ACÁ ✨', canvas.width / 2, canvas.height / 2);
+    }
+
+    function getPos(e) {
+      const rect = canvas.getBoundingClientRect();
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      return {
+        x: clientX - rect.left,
+        y: clientY - rect.top
+      };
+    }
+
+    function scratch(e) {
+      if (!isDrawing || isRevealed) return;
+      e.preventDefault();
+      const { x, y } = getPos(e);
+
+      ctx.globalCompositeOperation = 'destination-out';
+      ctx.beginPath();
+      ctx.arc(x, y, 24, 0, Math.PI * 2);
+      ctx.fill();
+
+      checkProgress();
+    }
+
+    function checkProgress() {
+      const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+      const pixels = imageData.data;
+      let transparent = 0;
+      const total = pixels.length / 4;
+
+      for (let i = 3; i < pixels.length; i += 4) {
+        if (pixels[i] === 0) transparent++;
+      }
+
+      if ((transparent / total) > 0.45 && !isRevealed) {
+        isRevealed = true;
+        canvas.style.opacity = '0';
+        setTimeout(() => canvas.style.display = 'none', 600);
+        hintText.textContent = '¡Sorpresa! Que lo disfrutes mucho 💖';
+        copyBtn.style.display = 'inline-block';
+        launchConfetti();
+      }
+    }
+
+    // Eventos Mouse
+    canvas.addEventListener('mousedown', (e) => { isDrawing = true; scratch(e); });
+    window.addEventListener('mouseup', () => isDrawing = false);
+    canvas.addEventListener('mousemove', scratch);
+
+    // Eventos Touch (celu)
+    canvas.addEventListener('touchstart', (e) => { isDrawing = true; scratch(e); }, { passive: false });
+    window.addEventListener('touchend', () => isDrawing = false);
+    canvas.addEventListener('touchmove', scratch, { passive: false });
+
+    function copyCode() {
+      const code = document.getElementById('giftCode').innerText.replace('CODIGO: ', '');
+      navigator.clipboard.writeText(code).then(() => {
+        copyBtn.textContent = '¡Copiado! ✓';
+        setTimeout(() => copyBtn.textContent = 'Copiar código', 2000);
+      });
+    }
+
+    // --- Confeti sencillo ---
+    const cCanvas = document.getElementById('confettiCanvas');
+    const cCtx = cCanvas.getContext('2d');
+    let confetti = [];
+
+    function resizeConfetti() {
+      cCanvas.width = window.innerWidth;
+      cCanvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeConfetti);
