@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>~*~ bienvenida fani!!! ~*~</title>
-  <!-- Favicon corazoncito -->
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💖</text></svg>">
+  <!-- Favicon GIF -->
+  <link rel="icon" type="image/gif" href="https://i.pinimg.com/originals/77/aa/ff/77aaff098ef157c8cc73e0403d7bab22.gif">
   <!-- Elegant Rose - Working In Background - https://www.cursors-4u.com/cursor/elegant-rose-working-in-background -->
   <link rel="stylesheet" href="https://cdn.cursors-4u.net/cursors/animated/elegant-rose-working-in-background-3933709d-32.css">
   <!-- End www.Cursors-4U.com Code -->
@@ -37,6 +37,12 @@
       0% { background-position: 0% 50%; }
       50% { background-position: 100% 50%; }
       100% { background-position: 0% 50%; }
+    }
+
+    /* Hacer la tabla semi-transparente al ganar para que se vea el fondo arcoíris */
+    body.rainbow-screen .main-table,
+    body.rainbow-screen .cell-body {
+      background-color: rgba(255, 255, 255, 0.82);
     }
 
     /* Glitter sobre toda la pantalla al ganar */
@@ -313,21 +319,19 @@
     }
 
     .rainbow-arc-bar {
-      width: 100%;
-      height: 36px;
-      border-radius: 100px 100px 0 0;
+      width: 240px;
+      height: 120px;
+      border-radius: 120px 120px 0 0;
       background: radial-gradient(circle at 50% 100%,
         transparent 38%,
-        #9400d3 39%, #9400d3 44%,
-        #4b0082 45%, #4b0082 50%,
-        #0000ff 51%, #0000ff 56%,
-        #00ff00 57%, #00ff00 62%,
-        #ffff00 63%, #ffff00 68%,
-        #ff7f00 69%, #ff7f00 74%,
-        #ff0000 75%, #ff0000 81%,
-        transparent 82%);
-      margin: 0 auto 6px;
-      max-width: 320px;
+        #9400d3 39%, #9400d3 47%,
+        #4b0082 48%, #4b0082 56%,
+        #0000ff 57%, #0000ff 65%,
+        #00ff00 66%, #00ff00 74%,
+        #ffff00 75%, #ffff00 83%,
+        #ff7f00 84%, #ff7f00 92%,
+        #ff0000 93%, #ff0000 100%);
+      margin: 0 auto 8px;
     }
 
     .footer-cell {
