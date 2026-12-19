@@ -24,7 +24,6 @@
       overflow-x: hidden;
     }
 
-    /* Confeti multicolor al raspar */
     canvas#confettiCanvas {
       position: fixed;
       inset: 0;
@@ -34,7 +33,6 @@
       z-index: 99;
     }
 
-    /* Tabla principal estilo GeoCities */
     .main-table {
       width: 100%;
       max-width: 560px;
@@ -141,7 +139,6 @@
       background: #ffffff;
     }
 
-    /* Botones clásicos 3D estilo web 2000s */
     .btn-2007 {
       font-family: Verdana, Arial, sans-serif;
       font-size: 13px;
@@ -151,13 +148,14 @@
       border: 3px outset #ff66cc;
       padding: 8px 18px;
       margin-top: 10px;
+      position: relative;
+      z-index: 5;
     }
 
     .btn-2007:active {
       border-style: inset;
     }
 
-    /* Input clásico */
     .answer-input {
       font-family: "Courier New", Courier, monospace;
       font-size: 15px;
@@ -186,7 +184,6 @@
       margin: 14px 0;
     }
 
-    /* Raspadita */
     .scratch-wrapper {
       position: relative;
       width: 320px;
@@ -265,7 +262,6 @@
       color: #333333;
     }
 
-    /* Estrellita simple al mover el mouse */
     .sparkle {
       position: fixed;
       pointer-events: none;
@@ -293,7 +289,7 @@
     <tr>
       <td class="marquee-bar">
         <div class="marquee-text">
-          *** bienvenida fani!!! tengo un regalo para vos!! *** responde la trivia para desbloquear tu gift card *** hecho con mucho amor x juana ***
+          *** bienvenida fani!!! tengo un regalo para vos!! *** responde correctamente para recibir tu regalo jeje *** hecho con mucho amor x juana ***
         </div>
       </td>
     </tr>
@@ -316,11 +312,11 @@
           <hr class="divider">
 
           <p class="retro-text">
-            antes de ver tu <b>gift card</b> tenes que contestar <b>5 preguntas</b>.<br>
-            si contestas bien se desbloquea la <u>raspadita secreta</u>!!
+            antes de ver tu <b>regalo</b> tenes que contestar <b>5 preguntas</b>.<br>
+            si contestas bien se desbloquea la <u>raspadita secreta muaajaja</u>!!
           </p>
 
-          <button class="btn-2007" onclick="startTrivia()">
+          <button type="button" class="btn-2007" id="btnStart">
             &gt;&gt; empezar la trivia &lt;&lt;
           </button>
         </div>
@@ -339,9 +335,9 @@
 
           <p class="retro-text" id="questionText" style="font-size: 15px; font-weight: bold; color: #000080;"></p>
 
-          <input type="text" class="answer-input" id="answerInput" placeholder="escribi aca..." autocomplete="off" onkeypress="handleEnter(event)">
+          <input type="text" class="answer-input" id="answerInput" placeholder="escribi aca..." autocomplete="off">
           <br>
-          <button class="btn-2007" onclick="checkAnswer()">verificar respuesta</button>
+          <button type="button" class="btn-2007" id="btnCheck">verificar respuesta</button>
 
           <p class="feedback" id="feedbackMsg"></p>
         </div>
@@ -356,13 +352,12 @@
           </div>
 
           <p class="retro-text">
-            respondiste todo bien!! raspa el recuadro de abajo para ver tu regalo:
+            respondiste todo bien!! CABRA raspa el recuadro de abajo para ver tu regalo:
           </p>
 
           <div class="scratch-wrapper" id="scratchWrapper">
             <div class="prize">
               <span class="prize-label">vale por</span>
-              <!-- Cambia el texto y el codigo por el real -->
               <div class="prize-amount">TU REGALO ACA</div>
               <div class="prize-code" id="giftCode">CODIGO: REGALO-2026</div>
             </div>
@@ -370,7 +365,7 @@
           </div>
 
           <p class="feedback" id="scratchHint" style="color: #cc0066;">raspa con el mouse o el dedo...</p>
-          <button class="btn-copy" id="copyBtn" onclick="copyCode()">copiar codigo</button>
+          <button type="button" class="btn-copy" id="copyBtn">copiar codigo</button>
         </div>
 
       </td>
@@ -383,44 +378,30 @@
   </table>
 
   <script>
-    // --- Trivia (5 preguntas exactas) ---
     const trivia = [
-      {
-        question: '1. completar! fani es una...',
-        answer: 'princesa'
-      },
-      {
-        question: '2. completar! juana ama mucho a...',
-        answer: 'fani'
-      },
-      {
-        question: '3. en que año se conocieron dan y phil?',
-        answer: '2009'
-      },
-      {
-        question: '4. qué familia de Sunset Valley es conocida por vivir en una mansión, ser multimillonarios y ser los eternos rivales de los Lápida?',
-        answer: 'landgraab'
-      },
-      {
-        question: '5. tutto...',
-        answer: 'passa'
-      }
+      { question: '1. completar! fani es una...', answer: 'princesa' },
+      { question: '2. completar! juana ama mucho a...', answer: 'fani' },
+      { question: '3. en que año se conocieron dan y phil?', answer: '2009' },
+      { question: '4. qué familia de Sunset Valley es conocida por vivir en una mansión, ser multimillonarios y ser los eternos rivales de los Lápida?', answer: 'landgraab' },
+      { question: '5. tutto...', answer: 'passa' }
     ];
 
     let currentQ = 0;
 
-    function startTrivia() {
+    // Botón empezar trivia
+    document.getElementById('btnStart').addEventListener('click', function () {
       document.getElementById('stepWelcome').classList.remove('active');
       document.getElementById('stepTrivia').classList.add('active');
       loadQuestion();
-    }
+    });
 
     function loadQuestion() {
       document.getElementById('questionCounter').textContent = 'pregunta ' + (currentQ + 1) + ' de ' + trivia.length;
       document.getElementById('questionText').textContent = trivia[currentQ].question;
-      document.getElementById('answerInput').value = '';
+      const input = document.getElementById('answerInput');
+      input.value = '';
       document.getElementById('feedbackMsg').textContent = '';
-      document.getElementById('answerInput').focus();
+      input.focus();
     }
 
     function checkAnswer() {
@@ -447,9 +428,10 @@
       }
     }
 
-    function handleEnter(e) {
+    document.getElementById('btnCheck').addEventListener('click', checkAnswer);
+    document.getElementById('answerInput').addEventListener('keydown', function (e) {
       if (e.key === 'Enter') checkAnswer();
-    }
+    });
 
     // --- Raspadita ---
     const canvas = document.getElementById('scratchCanvas');
@@ -529,13 +511,13 @@
     window.addEventListener('touchend', () => isDrawing = false);
     canvas.addEventListener('touchmove', scratch, { passive: false });
 
-    function copyCode() {
+    copyBtn.addEventListener('click', function () {
       const code = document.getElementById('giftCode').innerText.replace('CODIGO: ', '');
       navigator.clipboard.writeText(code).then(() => {
         copyBtn.textContent = 'copiado!';
         setTimeout(() => copyBtn.textContent = 'copiar codigo', 2000);
       });
-    }
+    });
 
     // --- Confeti multicolor ---
     const cCanvas = document.getElementById('confettiCanvas');
@@ -568,4 +550,30 @@
       confetti.forEach((p) => {
         cCtx.fillStyle = p.color;
         cCtx.beginPath();
-        cCtx.arc(p.x, p.
+        cCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        cCtx.fill();
+        p.y += p.d;
+        p.x += Math.sin(p.y / 30) * 1.5;
+        if (p.y > cCanvas.height) {
+          p.y = -10;
+          p.x = Math.random() * cCanvas.width;
+        }
+      });
+      if (confetti.length > 0) requestAnimationFrame(animateConfetti);
+    }
+
+    // --- Estrellitas al mover el mouse ---
+    document.addEventListener('mousemove', (e) => {
+      if (Math.random() > 0.8) {
+        const sp = document.createElement('span');
+        sp.className = 'sparkle';
+        sp.textContent = ['✨', '💖', '★', '✿'][Math.floor(Math.random() * 4)];
+        sp.style.left = e.clientX + 'px';
+        sp.style.top = e.clientY + 'px';
+        document.body.appendChild(sp);
+        setTimeout(() => sp.remove(), 600);
+      }
+    });
+  </script>
+</body>
+</html>
