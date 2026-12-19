@@ -20,19 +20,17 @@
       margin: 0;
       padding: 0;
     }
-
-    body {
+body {
       min-height: 100vh;
       display: flex;
       justify-content: center;
       align-items: center;
-      background: radial-gradient(circle at top, #ffe6ef, var(--bg-color));
+      background: url('https://i.pinimg.com/1200x/81/0d/99/810d99ffe5877efecbbf3fcceebd6d15.jpg') center/cover no-repeat fixed;
       font-family: 'Poppins', sans-serif;
       color: var(--text-main);
       padding: 20px;
       overflow: hidden;
     }
-
     .container {
       background: var(--card-bg);
       padding: 36px 28px;
