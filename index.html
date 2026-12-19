@@ -3,18 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>¡Tenés una sorpresa! ✨</title>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,500&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <title>~*~ bienvenida fani!!! ~*~ ✨</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Playfair+Display:ital,wght@0,700;1,600&family=Comic+Neue:wght@700&display=swap" rel="stylesheet">
+  <!-- Elegant Rose - Working In Background - https://www.cursors-4u.com/cursor/elegant-rose-working-in-background -->
+  <link rel="stylesheet" href="https://cdn.cursors-4u.net/cursors/animated/elegant-rose-working-in-background-3933709d-32.css">
+  <!-- End www.Cursors-4U.com Code -->
   <style>
-    :root {
-      --bg-color: #ffffff;
-      --card-bg: #ffffff;
-      --accent: #e06c9f;
-      --accent-dark: #c24d82;
-      --text-main: #4a3b42;
-      --text-muted: #8c7680;
-    }
-
     * {
       box-sizing: border-box;
       margin: 0;
@@ -26,137 +20,341 @@
       display: flex;
       justify-content: center;
       align-items: center;
-      background-color: #ffffff;
-      font-family: 'Poppins', sans-serif;
-      color: var(--text-main);
-      padding: 20px;
+      font-family: 'Comic Neue', 'Comic Sans MS', cursive, sans-serif;
+      padding: 16px;
+      overflow-x: hidden;
+      /* Fondo degradado arcoíris pastel estilo GeoCities / 2007 */
+      background: linear-gradient(125deg, #ffe3f1, #e0f7ff, #fff9cc, #f3e5ff, #ffd6e7);
+      background-size: 300% 300%;
+      animation: rainbowBg 12s ease infinite;
+      position: relative;
+    }
+
+    @keyframes rainbowBg {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Glitter animado de fondo */
+    canvas#glitterCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Confeti al ganar la raspadita */
+    canvas#confettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    /* Ventana estilo Internet Explorer / Windows XP */
+    .ie-window {
+      width: 100%;
+      max-width: 470px;
+      background: #f4f7ff;
+      border: 3px solid #245edb;
+      border-radius: 10px 10px 6px 6px;
+      box-shadow: 0 18px 45px rgba(36, 94, 219, 0.25), 0 0 25px rgba(255, 182, 217, 0.8);
+      position: relative;
+      z-index: 2;
       overflow: hidden;
     }
 
-    .container {
-      background: var(--card-bg);
-      padding: 36px 28px;
-      border-radius: 24px;
-      box-shadow: 0 20px 50px rgba(224, 108, 159, 0.18);
-      text-align: center;
-      max-width: 400px;
-      width: 100%;
-      position: relative;
-      z-index: 2;
-      border: 2px solid #ffd6e5;
+    .title-bar {
+      background: linear-gradient(90deg, #0054e3, #3c95f5, #ff99cc);
+      color: white;
+      padding: 7px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.35);
     }
 
-    /* Control de pasos */
+    .win-controls {
+      display: flex;
+      gap: 4px;
+    }
+
+    .win-btn {
+      width: 20px;
+      height: 20px;
+      background: #ece9d8;
+      color: #003399;
+      border: 1px solid #fff;
+      border-right-color: #666;
+      border-bottom-color: #666;
+      border-radius: 3px;
+      font-size: 12px;
+      font-weight: bold;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .win-btn.close {
+      background: #e04343;
+      color: white;
+    }
+
+    .address-bar {
+      background: #ece9d8;
+      padding: 5px 10px;
+      border-bottom: 1px solid #b5b5b5;
+      font-size: 0.72rem;
+      color: #333;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .address-input {
+      background: white;
+      border: 1px inset #999;
+      padding: 2px 8px;
+      flex: 1;
+      border-radius: 2px;
+      color: #245edb;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+
+    /* Marquesina brillante */
+    .marquee-wrap {
+      background: linear-gradient(90deg, #ffdef2, #d4f1ff, #ffdef2);
+      border-bottom: 2px dashed #ff85b3;
+      padding: 5px 0;
+      font-size: 0.85rem;
+      color: #c2185b;
+      font-weight: bold;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    .marquee-text {
+      display: inline-block;
+      padding-left: 100%;
+      animation: scrollMarquee 14s linear infinite;
+    }
+
+    @keyframes scrollMarquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-100%); }
+    }
+
+    /* Cuerpo principal con textura de puntitos celeste pastel */
+    .content {
+      padding: 24px 20px;
+      text-align: center;
+      background-color: #fff6fc;
+      background-image: radial-gradient(#ffd1e8 1.5px, transparent 1.5px);
+      background-size: 16px 16px;
+      position: relative;
+    }
+
     .step {
       display: none;
-      animation: fadeIn 0.5s ease;
+      animation: popIn 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275);
     }
 
     .step.active {
       display: block;
     }
 
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.92) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
     }
 
-    .badge {
+    /* Textos llamativos y lindos */
+    .welcome-title {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.75rem;
+      line-height: 1.25;
+      color: #ff2e88;
+      text-shadow: 2px 2px 0px #ffe0f0, 0 0 12px rgba(255, 105, 180, 0.5);
+      margin: 10px 0 14px;
+      animation: bounceSoft 2.5s ease-in-out infinite;
+    }
+
+    @keyframes bounceSoft {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+
+    .badge-2007 {
       display: inline-block;
-      background: #ffe6ef;
-      color: var(--accent-dark);
-      font-size: 0.75rem;
+      background: linear-gradient(90deg, #ff7eb3, #8be9fd);
+      color: white;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.78rem;
       font-weight: 600;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      padding: 6px 14px;
+      padding: 4px 14px;
       border-radius: 50px;
-      margin-bottom: 16px;
+      border: 2px solid white;
+      box-shadow: 0 3px 8px rgba(255, 105, 180, 0.3);
+      margin-bottom: 10px;
+      letter-spacing: 0.5px;
     }
 
-    h1 {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.8rem;
-      margin-bottom: 8px;
-      color: var(--accent-dark);
+    /* Gatitos tiernos */
+    .kitty-frame {
+      display: inline-block;
+      background: white;
+      padding: 8px;
+      border: 3px double #ff85b3;
+      border-radius: 14px;
+      box-shadow: 0 6px 15px rgba(255, 105, 180, 0.25);
+      margin: 8px 0 16px;
+    }
+
+    .kitty-img {
+      width: 150px;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 8px;
+      display: block;
+    }
+
+    .kitty-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.5rem;
+      margin-bottom: 10px;
+    }
+
+    .kitty-row img {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      border: 2px solid #ff85b3;
+      object-fit: cover;
+      background: white;
+      animation: wiggle 3s ease-in-out infinite;
+    }
+
+    @keyframes wiggle {
+      0%, 100% { transform: rotate(-4deg); }
+      50% { transform: rotate(4deg); }
     }
 
     .subtitle {
-      font-size: 0.9rem;
-      color: var(--text-muted);
-      margin-bottom: 20px;
-      line-height: 1.5;
+      font-size: 0.98rem;
+      color: #5c3a58;
+      margin-bottom: 16px;
+      line-height: 1.4;
+      background: rgba(255, 255, 255, 0.85);
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1.5px dashed #ffb6d9;
     }
 
-    /* Imagen del Paso 1 */
-    .hero-img {
-      width: 100%;
-      max-height: 200px;
-      object-fit: cover;
-      border-radius: 16px;
-      margin-bottom: 20px;
-      border: 2px solid #ffe6ef;
-    }
-
-    /* Botón principal */
-    .btn {
-      display: inline-block;
-      background: var(--accent);
+    /* Botones estilo GeoCities / arcoíris */
+    .btn-retro {
+      background: linear-gradient(180deg, #ff99cc 0%, #ff4d94 100%);
       color: white;
-      border: none;
-      padding: 12px 28px;
-      border-radius: 50px;
-      font-family: 'Poppins', sans-serif;
-      font-size: 0.95rem;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.05rem;
       font-weight: 600;
-      cursor: pointer;
-      transition: transform 0.2s, background 0.2s;
+      padding: 12px 26px;
+      border: 3px solid #ffffff;
+      border-radius: 50px;
+      box-shadow: 0 5px 0 #c2185b, 0 8px 18px rgba(255, 77, 148, 0.35);
+      transition: transform 0.12s, box-shadow 0.12s;
       width: 100%;
     }
 
-    .btn:hover {
-      background: var(--accent-dark);
-      transform: scale(1.02);
+    .btn-retro:hover {
+      transform: translateY(-2px);
+      background: linear-gradient(180deg, #ffb3d9 0%, #ff66a3 100%);
     }
 
-    /* Input de la pregunta (Paso 2) */
+    .btn-retro:active {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 #c2185b;
+    }
+
+    /* Input de la trivia */
     .answer-input {
       width: 100%;
-      padding: 12px 16px;
+      padding: 12px 14px;
+      border: 3px solid #ffb6d9;
       border-radius: 12px;
-      border: 2px solid #ffd6e5;
-      font-family: 'Poppins', sans-serif;
-      font-size: 0.95rem;
-      color: var(--text-main);
-      margin-bottom: 14px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.05rem;
       text-align: center;
+      color: #c2185b;
+      background: #fff;
       outline: none;
-      transition: border-color 0.2s;
+      margin-bottom: 10px;
+      transition: border-color 0.2s, box-shadow 0.2s;
     }
 
     .answer-input:focus {
-      border-color: var(--accent);
+      border-color: #3c95f5;
+      box-shadow: 0 0 10px rgba(60, 149, 245, 0.35);
     }
 
-    .error-msg {
-      font-size: 0.85rem;
-      color: #d9436c;
-      min-height: 20px;
+    .feedback {
+      min-height: 22px;
+      font-size: 0.9rem;
+      font-weight: bold;
+      color: #d90429;
       margin-bottom: 10px;
-      font-weight: 500;
     }
 
-    /* Contenedor de la tarjeta para raspar (Paso 3) */
+    /* Barra de progreso de la trivia */
+    .progress-dots {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #ffd6e7;
+      border: 2px solid white;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.15);
+    }
+
+    .dot.done {
+      background: #3c95f5;
+    }
+
+    .dot.current {
+      background: #ff2e88;
+      transform: scale(1.25);
+    }
+
+    /* Raspadita (Scratch Card) */
     .scratch-wrapper {
       position: relative;
       width: 100%;
-      height: 170px;
+      height: 180px;
       border-radius: 16px;
       overflow: hidden;
-      margin: 0 auto 20px;
-      box-shadow: inset 0 4px 12px rgba(0, 0, 0, 0.08);
-      border: 2px dashed #f5b8d0;
-      background: #fff9fb;
+      margin: 0 auto 14px;
+      border: 3px dashed #ff66a3;
+      background: #fff;
+      box-shadow: inset 0 4px 12px rgba(255, 102, 163, 0.18);
       user-select: none;
       -webkit-user-select: none;
     }
@@ -164,37 +362,39 @@
     .prize {
       position: absolute;
       inset: 0;
+      z-index: 1;
       display: flex;
       flex-direction: column;
       justify-content: center;
       align-items: center;
-      padding: 16px;
+      padding: 14px;
+      background: radial-gradient(circle, #fff0f7, #ffffff);
     }
 
     .prize-label {
-      font-size: 0.8rem;
+      font-size: 0.85rem;
+      color: #8c6d7a;
       text-transform: uppercase;
       letter-spacing: 1px;
-      color: var(--text-muted);
-      margin-bottom: 4px;
     }
 
     .prize-amount {
       font-family: 'Playfair Display', serif;
       font-size: 1.7rem;
-      font-weight: 600;
-      color: var(--accent-dark);
-      margin-bottom: 6px;
+      font-weight: 700;
+      color: #ff2e88;
+      margin: 6px 0;
     }
 
     .prize-code {
-      background: #ffe6ef;
-      padding: 4px 12px;
+      background: #ffe6f2;
+      border: 1.5px solid #ff85b3;
+      padding: 5px 14px;
       border-radius: 8px;
-      font-size: 0.85rem;
-      font-weight: 600;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.9rem;
+      color: #4a3b42;
       letter-spacing: 1px;
-      color: var(--text-main);
     }
 
     canvas#scratchCanvas {
@@ -202,123 +402,234 @@
       inset: 0;
       width: 100%;
       height: 100%;
-      cursor: grab;
+      z-index: 3;
       touch-action: none;
       transition: opacity 0.6s ease;
     }
 
-    canvas#scratchCanvas:active {
-      cursor: grabbing;
-    }
-
-    .hint {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      min-height: 20px;
-    }
-
     .btn-copy {
       display: none;
-      margin: 14px auto 0;
-      background: var(--accent);
+      margin: 10px auto 0;
+      background: linear-gradient(180deg, #6ee7b7, #10b981);
       color: white;
-      border: none;
+      border: 2px solid white;
       padding: 10px 22px;
       border-radius: 50px;
-      font-family: 'Poppins', sans-serif;
-      font-size: 0.85rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: transform 0.2s, background 0.2s;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.95rem;
+      box-shadow: 0 4px 0 #047857;
     }
 
-    .btn-copy:hover {
-      background: var(--accent-dark);
-      transform: scale(1.04);
+    .status-bar {
+      background: #ece9d8;
+      border-top: 1px solid #b5b5b5;
+      padding: 4px 10px;
+      font-size: 0.72rem;
+      color: #555;
+      display: flex;
+      justify-content: space-between;
     }
 
-    canvas#confettiCanvas {
+    /* Estrellita que sigue al cursor */
+    .cursor-sparkle {
       position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
       pointer-events: none;
-      z-index: 3;
+      z-index: 99;
+      font-size: 16px;
+      animation: fadeSparkle 0.7s ease-out forwards;
+    }
+
+    @keyframes fadeSparkle {
+      0% { opacity: 1; transform: scale(1) translateY(0); }
+      100% { opacity: 0; transform: scale(0.3) translateY(-18px); }
     }
   </style>
 </head>
 <body>
 
+  <canvas id="glitterCanvas"></canvas>
   <canvas id="confettiCanvas"></canvas>
 
-  <div class="container">
-
-    <!-- PASO 1: Mensaje + Imagen -->
-    <div class="step active" id="step1">
-      <span class="badge">Para vos 💖</span>
-      <h1>¡Feliz día! ✨</h1>
-      <p class="subtitle">Te preparé una sorpresa especial, pero primero tenés que desbloquearla.</p>
-      <img class="hero-img" src="https://images.unsplash.com/photo-1513201099705-a9746e1e201f?auto=format&fit=crop&w=600&q=80" alt="Regalo especial" />
-      <button class="btn" onclick="goToStep(2)">¡Desbloquear sorpresa!</button>
+  <div class="ie-window">
+    <!-- Barra superior estilo Windows XP / IE -->
+    <div class="title-bar">
+      <span>★ ~* regalo_para_fani.html *~ ★</span>
+      <div class="win-controls">
+        <div class="win-btn">_</div>
+        <div class="win-btn">□</div>
+        <div class="win-btn close">×</div>
+      </div>
     </div>
 
-    <!-- PASO 2: Pregunta para desbloquear -->
-    <div class="step" id="step2">
-      <span class="badge">Paso 1 de 2</span>
-      <h1>Pregunta secreta 🔐</h1>
-      <p class="subtitle">¿En qué mes es nuestro aniversario? (o cambiá esta pregunta por la que quieras)</p>
-      <input type="text" class="answer-input" id="answerInput" placeholder="Escribí tu respuesta..." onkeypress="handleEnter(event)" />
-      <p class="error-msg" id="errorMsg"></p>
-      <button class="btn" onclick="checkAnswer()">Verificar respuesta</button>
+    <div class="address-bar">
+      <span>Address</span>
+      <div class="address-input">http://www.geocities.com/fani_princesa/sorpresa_2007.html</div>
     </div>
 
-    <!-- PASO 3: Raspadita -->
-    <div class="step" id="step3">
-      <span class="badge">¡Desbloqueado! 🎉</span>
-      <h1>¡Tu Gift Card! ✨</h1>
-      <p class="subtitle">Deslizá el dedo o el mouse por la tarjeta plateada para descubrir tu regalo.</p>
+    <div class="marquee-wrap">
+      <div class="marquee-text">
+        ★·.·´¯`·.·★ ¡¡¡ bienvenida fani !!! ★·.·´¯`·.·★ tengo un regalo especial para vos ✿ con muchos gatitos y glitter ✿
+      </div>
+    </div>
 
-      <div class="scratch-wrapper" id="scratchWrapper">
-        <div class="prize">
-          <span class="prize-label">Vale por</span>
-          <div class="prize-amount">$50.000 en Zara</div>
-          <div class="prize-code" id="giftCode">CODIGO: REGALO-2026</div>
+    <div class="content">
+
+      <!-- PASO 1: Cartel de bienvenida + Gatito tierno -->
+      <div class="step active" id="stepWelcome">
+        <span class="badge-2007">✿ sorpresa secreta ✿</span>
+        <h1 class="welcome-title">bienvenida fani!!!<br>tengo un regalo para vos!!</h1>
+
+        <div class="kitty-frame">
+          <img class="kitty-img" src="https://placekitten.com/300/300" alt="Gatito tierno" onerror="this.src='https://cataas.com/cat/cute?width=300&height=300'" />
         </div>
-        <canvas id="scratchCanvas"></canvas>
+
+        <p class="subtitle">
+          Para desbloquear tu <strong>Gift Card</strong>, tenés que superar una mini trivia súper especial de 5 preguntas ✨💖
+        </p>
+
+        <button class="btn-retro" onclick="startTrivia()">
+          ★ ¡EMPEZAR LA TRIVIA! ★
+        </button>
       </div>
 
-      <p class="hint" id="hintText">Raspá para ver qué hay abajo...</p>
-      <button class="btn-copy" id="copyBtn" onclick="copyCode()">Copiar código</button>
+      <!-- PASO 2: Trivia interactiva -->
+      <div class="step" id="stepTrivia">
+        <div class="kitty-row">
+          <span>✨</span>
+          <img src="https://cataas.com/cat/cute?width=120&height=120" alt="Gatito" />
+          <span>✨</span>
+        </div>
+
+        <span class="badge-2007" id="questionCounter">Pregunta 1 de 5</span>
+
+        <div class="progress-dots" id="progressDots">
+          <div class="dot current"></div>
+          <div class="dot"></div>
+          <div class="dot"></div>
+          <div class="dot"></div>
+          <div class="dot"></div>
+        </div>
+
+        <p class="subtitle" id="questionText" style="font-size: 1.08rem; font-weight: bold; color: #c2185b;"></p>
+
+        <input type="text" class="answer-input" id="answerInput" placeholder="escribí tu respuesta acá..." autocomplete="off" onkeypress="handleEnter(event)" />
+
+        <p class="feedback" id="feedbackMsg"></p>
+
+        <button class="btn-retro" onclick="checkAnswer()">
+          ✓ verificar respuesta
+        </button>
+      </div>
+
+      <!-- PASO 3: Raspadita final -->
+      <div class="step" id="stepScratch">
+        <span class="badge-2007">🎉 ¡desbloqueado! 🎉</span>
+        <h1 class="welcome-title" style="font-size: 1.5rem; margin-bottom: 10px;">
+          ¡¡¡ganaste, fani!!!
+        </h1>
+
+        <p class="subtitle">
+          ¡Respondiste todo bien! Deslizá el dedo o el mouse por la tarjeta brillante para descubrir tu regalo 💖
+        </p>
+
+        <div class="scratch-wrapper" id="scratchWrapper">
+          <div class="prize">
+            <span class="prize-label">Vale por</span>
+            <!-- 👇 Cambiá el premio y el código por el real -->
+            <div class="prize-amount">TU REGALO ACÁ</div>
+            <div class="prize-code" id="giftCode">CODIGO: REGALO-2026</div>
+          </div>
+          <canvas id="scratchCanvas"></canvas>
+        </div>
+
+        <p class="feedback" id="scratchHint" style="color: #ff2e88;">✨ ¡Raspá para revelar tu sorpresa! ✨</p>
+        <button class="btn-copy" id="copyBtn" onclick="copyCode()">Copiar código</button>
+      </div>
+
     </div>
 
+    <div class="status-bar">
+      <span>♥ Hecho con mucho amor por Juana ♥</span>
+      <span>100% Glitter</span>
+    </div>
   </div>
 
   <script>
-    // --- Navegación entre pasos ---
-    function goToStep(stepNumber) {
-      document.querySelectorAll('.step').forEach(el => el.classList.remove('active'));
-      document.getElementById('step' + stepNumber).classList.add('active');
-
-      // Inicializamos el canvas de la raspadita recién cuando se muestra el paso 3
-      // para que tome el tamaño exacto de la tarjeta
-      if (stepNumber === 3) {
-        setTimeout(initScratchCard, 50);
+    // --- 1. Preguntas y respuestas de la Trivia ---
+    const trivia = [
+      {
+        question: '1. completar! fani es una...',
+        answer: 'princesa',
+        hint: 'pista: lleva corona 👑'
+      },
+      {
+        question: '2. completar! juana ama mucho a...',
+        answer: 'fani',
+        hint: 'pista: ¡sos vos! 💖'
+      },
+      {
+        question: '3. ¿en qué año se conocieron dan y phil?',
+        answer: '2009',
+        hint: 'pista: fue el año de Phil is Not on Fire ✨'
+      },
+      {
+        question: '4. ¿qué familia de Sunset Valley es conocida por vivir en una mansión, ser multimillonarios y ser los eternos rivales de los Lápida?',
+        answer: 'landgraab',
+        hint: 'pista: también conocidos como los De la Soledad 💎'
+      },
+      {
+        question: '5. tutto...',
+        answer: 'passa',
+        hint: 'pista: en italiano... ✨'
       }
+    ];
+
+    let currentQ = 0;
+
+    function startTrivia() {
+      document.getElementById('stepWelcome').classList.remove('active');
+      document.getElementById('stepTrivia').classList.add('active');
+      loadQuestion();
     }
 
-    // --- Lógica de la pregunta (Paso 2) ---
+    function loadQuestion() {
+      const q = trivia[currentQ];
+      document.getElementById('questionCounter').textContent = `Pregunta ${currentQ + 1} de ${trivia.length}`;
+      document.getElementById('questionText').textContent = q.question;
+      document.getElementById('answerInput').value = '';
+      document.getElementById('feedbackMsg').textContent = '';
+      document.getElementById('answerInput').focus();
+
+      const dots = document.querySelectorAll('#progressDots .dot');
+      dots.forEach((dot, idx) => {
+        dot.className = 'dot';
+        if (idx < currentQ) dot.classList.add('done');
+        else if (idx === currentQ) dot.classList.add('current');
+      });
+    }
+
     function checkAnswer() {
-      const input = document.getElementById('answerInput').value.trim().toLowerCase();
-      const errorMsg = document.getElementById('errorMsg');
+      const userVal = document.getElementById('answerInput').value.trim().toLowerCase();
+      const correctVal = trivia[currentQ].answer.toLowerCase();
+      const feedback = document.getElementById('feedbackMsg');
 
-      // 👇 Cambiá 'diciembre' por la respuesta correcta (siempre en minúscula)
-      const respuestaCorrecta = 'diciembre';
+      if (userVal === correctVal) {
+        feedback.style.color = '#10b981';
+        feedback.textContent = '¡CORRECTO! ✨💖';
 
-      if (input === respuestaCorrecta) {
-        errorMsg.textContent = '';
-        goToStep(3);
+        setTimeout(() => {
+          currentQ++;
+          if (currentQ < trivia.length) {
+            loadQuestion();
+          } else {
+            document.getElementById('stepTrivia').classList.remove('active');
+            document.getElementById('stepScratch').classList.add('active');
+            setTimeout(initScratchCard, 60);
+          }
+        }, 650);
       } else {
-        errorMsg.textContent = 'Mmm, esa no es 😅 ¡Probá de nuevo!';
+        feedback.style.color = '#d90429';
+        feedback.textContent = `¡Casi! Probá de nuevo (${trivia[currentQ].hint})`;
       }
     }
 
@@ -326,43 +637,43 @@
       if (e.key === 'Enter') checkAnswer();
     }
 
-    // --- Lógica de la Raspadita (Paso 3) ---
+    // --- 2. Raspadita (Scratch Card) ---
     const canvas = document.getElementById('scratchCanvas');
     const ctx = canvas.getContext('2d');
     const wrapper = document.getElementById('scratchWrapper');
-    const hintText = document.getElementById('hintText');
+    const scratchHint = document.getElementById('scratchHint');
     const copyBtn = document.getElementById('copyBtn');
 
     let isDrawing = false;
     let isRevealed = false;
 
     function initScratchCard() {
-      const rect = wrapper.getBoundingClientRect();
-      canvas.width = rect.width;
-      canvas.height = rect.height;
+      const width = wrapper.clientWidth || 340;
+      const height = wrapper.clientHeight || 180;
+      canvas.width = width;
+      canvas.height = height;
 
-      const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
-      grad.addColorStop(0, '#f3d1dc');
+      ctx.globalCompositeOperation = 'source-over';
+
+      const grad = ctx.createLinearGradient(0, 0, width, height);
+      grad.addColorStop(0, '#ff99cc');
       grad.addColorStop(0.5, '#e8e8e8');
-      grad.addColorStop(1, '#d9b3c0');
+      grad.addColorStop(1, '#99ddff');
       ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.fillRect(0, 0, width, height);
 
-      ctx.fillStyle = '#8c6d7a';
-      ctx.font = '600 18px Poppins, sans-serif';
+      ctx.fillStyle = '#c2185b';
+      ctx.font = 'bold 20px Fredoka, sans-serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.fillText('✨ RASPÁ ACÁ ✨', canvas.width / 2, canvas.height / 2);
+      ctx.fillText('✨ RASPÁ ACÁ ✨', width / 2, height / 2);
     }
 
     function getPos(e) {
       const rect = canvas.getBoundingClientRect();
       const clientX = e.touches ? e.touches[0].clientX : e.clientX;
       const clientY = e.touches ? e.touches[0].clientY : e.clientY;
-      return {
-        x: clientX - rect.left,
-        y: clientY - rect.top
-      };
+      return { x: clientX - rect.left, y: clientY - rect.top };
     }
 
     function scratch(e) {
@@ -392,7 +703,7 @@
         isRevealed = true;
         canvas.style.opacity = '0';
         setTimeout(() => canvas.style.display = 'none', 600);
-        hintText.textContent = '¡Sorpresa! Que lo disfrutes mucho 💖';
+        scratchHint.textContent = '💖 ¡¡¡Que lo disfrutes muchísimo, princesa!!! 💖';
         copyBtn.style.display = 'inline-block';
         launchConfetti();
       }
@@ -414,7 +725,59 @@
       });
     }
 
-    // --- Confeti multicolor ---
+    // --- 3. Glitter animado en el fondo ---
+    const gCanvas = document.getElementById('glitterCanvas');
+    const gCtx = gCanvas.getContext('2d');
+    let sparkles = [];
+
+    function resizeGlitter() {
+      gCanvas.width = window.innerWidth;
+      gCanvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeGlitter);
+    resizeGlitter();
+
+    for (let i = 0; i < 85; i++) {
+      sparkles.push({
+        x: Math.random() * gCanvas.width,
+        y: Math.random() * gCanvas.height,
+        size: Math.random() * 3.5 + 1,
+        speedY: Math.random() * 0.45 + 0.15,
+        alpha: Math.random(),
+        fade: Math.random() * 0.025 + 0.01,
+        grow: Math.random() > 0.5,
+        color: ['#ffffff', '#ff99cc', '#fff066', '#99e6ff'][Math.floor(Math.random() * 4)]
+      });
+    }
+
+    function animateGlitter() {
+      gCtx.clearRect(0, 0, gCanvas.width, gCanvas.height);
+      sparkles.forEach((s) => {
+        s.alpha += s.grow ? s.fade : -s.fade;
+        if (s.alpha >= 1) s.grow = false;
+        if (s.alpha <= 0.1) s.grow = true;
+
+        s.y += s.speedY;
+        if (s.y > gCanvas.height + 10) {
+          s.y = -10;
+          s.x = Math.random() * gCanvas.width;
+        }
+
+        gCtx.save();
+        gCtx.globalAlpha = s.alpha;
+        gCtx.fillStyle = s.color;
+        gCtx.shadowColor = '#ffffff';
+        gCtx.shadowBlur = 8;
+        gCtx.beginPath();
+        gCtx.arc(s.x, s.y, s.size, 0, Math.PI * 2);
+        gCtx.fill();
+        gCtx.restore();
+      });
+      requestAnimationFrame(animateGlitter);
+    }
+    animateGlitter();
+
+    // --- 4. Confeti multicolor ---
     const cCanvas = document.getElementById('confettiCanvas');
     const cCtx = cCanvas.getContext('2d');
     let confetti = [];
@@ -428,7 +791,7 @@
 
     function launchConfetti() {
       const colors = ['#ff4d6d', '#ffbe0b', '#3a86ff', '#06d6a0', '#8338ec', '#fb5607', '#ff70a6'];
-      for (let i = 0; i < 100; i++) {
+      for (let i = 0; i < 110; i++) {
         confetti.push({
           x: Math.random() * cCanvas.width,
           y: Math.random() * -cCanvas.height,
@@ -456,6 +819,19 @@
       });
       if (confetti.length > 0) requestAnimationFrame(animateConfetti);
     }
+
+    // --- 5. Estrellitas y corazones al mover el mouse ---
+    document.addEventListener('mousemove', (e) => {
+      if (Math.random() > 0.78) {
+        const sp = document.createElement('span');
+        sp.className = 'cursor-sparkle';
+        sp.textContent = ['✨', '💖', '✿', '★'][Math.floor(Math.random() * 4)];
+        sp.style.left = e.clientX + 'px';
+        sp.style.top = e.clientY + 'px';
+        document.body.appendChild(sp);
+        setTimeout(() => sp.remove(), 700);
+      }
+    });
   </script>
 </body>
 </html>
