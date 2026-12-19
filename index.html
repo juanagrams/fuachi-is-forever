@@ -258,6 +258,7 @@
       background-color: #fff5fb;
       user-select: none;
       -webkit-user-select: none;
+      overflow: hidden;
     }
 
     .prize {
@@ -292,11 +293,13 @@
 
     canvas#scratchCanvas {
       position: absolute;
-      inset: 0;
+      top: 0;
+      left: 0;
       width: 100%;
       height: 100%;
-      z-index: 2;
+      z-index: 10;
       touch-action: none;
+      display: block;
     }
 
     /* Arcoíris visual grande abajo al revelar */
@@ -376,7 +379,7 @@
     <tr>
       <td class="marquee-bar">
         <div class="marquee-text">
-          *** bienvenida fani!!! tengo un regalo para vos!! *** responde las preguntitas para desbloquear tu regalo *** hecho con mucho amor x juana ***
+          *** bienvenida fani!!! tengo un regalo para vos!! *** responde la trivia para desbloquear tu gift card *** hecho con mucho amor x juana ***
         </div>
       </td>
     </tr>
@@ -408,7 +411,7 @@
           </button>
         </div>
 
-        <!-- PASO 2: HORA DE LAS PREGUNTITAS -->
+        <!-- PASO 2: TRIVIA -->
         <div class="step" id="stepTrivia">
           <div class="gif-row">
             <img class="mini-gif" src="https://i.pinimg.com/originals/17/ae/56/17ae5628937bab5ea3c080b4ca53f50e.gif" alt="gif trivia 1">
@@ -431,7 +434,7 @@
           <!-- GIF de celebración por pregunta -->
           <div id="celebrationBox">
             <img id="celebrationGif" src="" alt="celebracion!">
-            <div id="celebrationText">CORRECTO!!</div>
+            <div id="celebrationText">CORRECTO!!! ✨</div>
           </div>
         </div>
 
@@ -455,7 +458,7 @@
 
           <div id="finalRainbowArc">
             <div class="rainbow-arc-bar"></div>
-            <div>feliz navidad! jojojo</div>
+            <div>🌈💖 ¡¡¡FELIZ REGALO, PRINCESA!!! 💖🌈</div>
           </div>
 
           <p class="feedback" id="scratchHint" style="color: #cc0066;">raspa con el mouse o el dedo...</p>
@@ -465,7 +468,7 @@
     </tr>
     <tr>
       <td class="footer-cell">
-        hecho con amor por juana <3 mi corazón es tuyo
+        hecho con amor por juana &bull; 2007 vibes &bull; mejores vistas en internet explorer :)
       </td>
     </tr>
   </table>
@@ -529,7 +532,7 @@
       if (val === correct) {
         isChecking = true;
         feedback.style.color = '#008000';
-        feedback.textContent = 'correcto!! siempre tenés razon!! :)';
+        feedback.textContent = 'correcto!! :)';
 
         // Mostrar GIF de celebración correspondiente a esta pregunta
         const cBox = document.getElementById('celebrationBox');
@@ -544,7 +547,7 @@
           } else {
             document.getElementById('stepTrivia').classList.remove('active');
             document.getElementById('stepScratch').classList.add('active');
-            setTimeout(initScratchCard, 60);
+            requestAnimationFrame(() => initScratchCard());
           }
         }, 1800);
       } else {
@@ -558,9 +561,9 @@
       if (e.key === 'Enter') checkAnswer();
     });
 
-    // --- Raspadita ---
+    // --- Raspadita arreglada con Pointer Events ---
     const canvas = document.getElementById('scratchCanvas');
-    const ctx = canvas.getContext('2d');
+    const ctx = canvas.getContext('2d', { willReadFrequently: true });
     const wrapper = document.getElementById('scratchWrapper');
     const scratchHint = document.getElementById('scratchHint');
 
@@ -568,8 +571,9 @@
     let isRevealed = false;
 
     function initScratchCard() {
-      const width = wrapper.clientWidth || 440;
-      const height = wrapper.clientHeight || 290;
+      const rect = wrapper.getBoundingClientRect();
+      const width = Math.round(rect.width) || 440;
+      const height = Math.round(rect.height) || 290;
       canvas.width = width;
       canvas.height = height;
 
@@ -585,30 +589,33 @@
       ctx.font = 'bold 20px "Comic Sans MS", sans-serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.fillText('*** RASPA ACÁ ***', width / 2, height / 2);
+      ctx.fillText('*** RASPA ACA ***', width / 2, height / 2);
     }
 
     function getPos(e) {
       const rect = canvas.getBoundingClientRect();
-      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
-      return { x: clientX - rect.left, y: clientY - rect.top };
+      const scaleX = canvas.width / rect.width;
+      const scaleY = canvas.height / rect.height;
+      return {
+        x: (e.clientX - rect.left) * scaleX,
+        y: (e.clientY - rect.top) * scaleY
+      };
     }
 
     function scratch(e) {
       if (!isDrawing || isRevealed) return;
-      e.preventDefault();
       const { x, y } = getPos(e);
 
       ctx.globalCompositeOperation = 'destination-out';
       ctx.beginPath();
-      ctx.arc(x, y, 28, 0, Math.PI * 2);
+      ctx.arc(x, y, 30, 0, Math.PI * 2);
       ctx.fill();
 
       checkProgress();
     }
 
     function checkProgress() {
+      if (isRevealed) return;
       const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
       const pixels = imageData.data;
       let transparent = 0;
@@ -618,10 +625,10 @@
         if (pixels[i] === 0) transparent++;
       }
 
-      if ((transparent / total) > 0.42 && !isRevealed) {
+      if ((transparent / total) > 0.38) {
         isRevealed = true;
         canvas.style.display = 'none';
-        scratchHint.textContent = 'sorpresa!! espero que lo disfrutes mucho en tus vacaciones fani!!';
+        scratchHint.textContent = 'sorpresa!! que lo disfrutes mucho fani!!';
         document.getElementById('rainbowTop').style.display = 'block';
         document.getElementById('finalRainbowArc').style.display = 'block';
         document.body.classList.add('rainbow-screen');
@@ -629,13 +636,22 @@
       }
     }
 
-    canvas.addEventListener('mousedown', (e) => { isDrawing = true; scratch(e); });
-    window.addEventListener('mouseup', () => isDrawing = false);
-    canvas.addEventListener('mousemove', scratch);
+    canvas.addEventListener('pointerdown', (e) => {
+      e.preventDefault();
+      isDrawing = true;
+      canvas.setPointerCapture(e.pointerId);
+      scratch(e);
+    });
 
-    canvas.addEventListener('touchstart', (e) => { isDrawing = true; scratch(e); }, { passive: false });
-    window.addEventListener('touchend', () => isDrawing = false);
-    canvas.addEventListener('touchmove', scratch, { passive: false });
+    canvas.addEventListener('pointermove', (e) => {
+      if (!isDrawing) return;
+      e.preventDefault();
+      scratch(e);
+    });
+
+    window.addEventListener('pointerup', () => {
+      isDrawing = false;
+    });
 
     // --- Glitter en TODA la pantalla al revelar el premio ---
     const gCanvas = document.getElementById('finalGlitterCanvas');
