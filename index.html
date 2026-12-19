@@ -27,7 +27,6 @@
       justify-content: center;
       align-items: center;
       background-color: #ffffff;
-      background-image: none;
       font-family: 'Poppins', sans-serif;
       color: var(--text-main);
       padding: 20px;
@@ -45,6 +44,21 @@
       position: relative;
       z-index: 2;
       border: 2px solid #ffd6e5;
+    }
+
+    /* Control de pasos */
+    .step {
+      display: none;
+      animation: fadeIn 0.5s ease;
+    }
+
+    .step.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     .badge {
@@ -70,10 +84,69 @@
     .subtitle {
       font-size: 0.9rem;
       color: var(--text-muted);
-      margin-bottom: 24px;
+      margin-bottom: 20px;
+      line-height: 1.5;
     }
 
-    /* Contenedor de la tarjeta para raspar */
+    /* Imagen del Paso 1 */
+    .hero-img {
+      width: 100%;
+      max-height: 200px;
+      object-fit: cover;
+      border-radius: 16px;
+      margin-bottom: 20px;
+      border: 2px solid #ffe6ef;
+    }
+
+    /* Botón principal */
+    .btn {
+      display: inline-block;
+      background: var(--accent);
+      color: white;
+      border: none;
+      padding: 12px 28px;
+      border-radius: 50px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s, background 0.2s;
+      width: 100%;
+    }
+
+    .btn:hover {
+      background: var(--accent-dark);
+      transform: scale(1.02);
+    }
+
+    /* Input de la pregunta (Paso 2) */
+    .answer-input {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: 2px solid #ffd6e5;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.95rem;
+      color: var(--text-main);
+      margin-bottom: 14px;
+      text-align: center;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .answer-input:focus {
+      border-color: var(--accent);
+    }
+
+    .error-msg {
+      font-size: 0.85rem;
+      color: #d9436c;
+      min-height: 20px;
+      margin-bottom: 10px;
+      font-weight: 500;
+    }
+
+    /* Contenedor de la tarjeta para raspar (Paso 3) */
     .scratch-wrapper {
       position: relative;
       width: 100%;
@@ -88,7 +161,6 @@
       -webkit-user-select: none;
     }
 
-    /* Premio oculto abajo */
     .prize {
       position: absolute;
       inset: 0;
@@ -125,7 +197,6 @@
       color: var(--text-main);
     }
 
-    /* Capa superior que se raspa */
     canvas#scratchCanvas {
       position: absolute;
       inset: 0;
@@ -166,7 +237,6 @@
       transform: scale(1.04);
     }
 
-    /* Confeti de fondo */
     canvas#confettiCanvas {
       position: fixed;
       inset: 0;
@@ -182,24 +252,81 @@
   <canvas id="confettiCanvas"></canvas>
 
   <div class="container">
-    <span class="badge">Gift Card Especial</span>
-    <h1>¡Feliz día! ✨</h1>
-    <p class="subtitle">Deslizá el dedo o el mouse por la tarjeta plateada para descubrir tu regalo.</p>
 
-    <div class="scratch-wrapper" id="scratchWrapper">
-      <div class="prize">
-        <span class="prize-label">Vale por</span>
-        <div class="prize-amount">$50.000 en Zara</div>
-        <div class="prize-code" id="giftCode">CODIGO: REGALO-2026</div>
-      </div>
-      <canvas id="scratchCanvas"></canvas>
+    <!-- PASO 1: Mensaje + Imagen -->
+    <div class="step active" id="step1">
+      <span class="badge">Para vos 💖</span>
+      <h1>¡Feliz día! ✨</h1>
+      <p class="subtitle">Te preparé una sorpresa especial, pero primero tenés que desbloquearla.</p>
+      <img class="hero-img" src="https://images.unsplash.com/photo-1513201099705-a9746e1e201f?auto=format&fit=crop&w=600&q=80" alt="Regalo especial" />
+      <button class="btn" onclick="goToStep(2)">¡Desbloquear sorpresa!</button>
     </div>
 
-    <p class="hint" id="hintText">Raspá para ver qué hay abajo...</p>
-    <button class="btn-copy" id="copyBtn" onclick="copyCode()">Copiar código</button>
+    <!-- PASO 2: Pregunta para desbloquear -->
+    <div class="step" id="step2">
+      <span class="badge">Paso 1 de 2</span>
+      <h1>Pregunta secreta 🔐</h1>
+      <p class="subtitle">¿En qué mes es nuestro aniversario? (o cambiá esta pregunta por la que quieras)</p>
+      <input type="text" class="answer-input" id="answerInput" placeholder="Escribí tu respuesta..." onkeypress="handleEnter(event)" />
+      <p class="error-msg" id="errorMsg"></p>
+      <button class="btn" onclick="checkAnswer()">Verificar respuesta</button>
+    </div>
+
+    <!-- PASO 3: Raspadita -->
+    <div class="step" id="step3">
+      <span class="badge">¡Desbloqueado! 🎉</span>
+      <h1>¡Tu Gift Card! ✨</h1>
+      <p class="subtitle">Deslizá el dedo o el mouse por la tarjeta plateada para descubrir tu regalo.</p>
+
+      <div class="scratch-wrapper" id="scratchWrapper">
+        <div class="prize">
+          <span class="prize-label">Vale por</span>
+          <div class="prize-amount">$50.000 en Zara</div>
+          <div class="prize-code" id="giftCode">CODIGO: REGALO-2026</div>
+        </div>
+        <canvas id="scratchCanvas"></canvas>
+      </div>
+
+      <p class="hint" id="hintText">Raspá para ver qué hay abajo...</p>
+      <button class="btn-copy" id="copyBtn" onclick="copyCode()">Copiar código</button>
+    </div>
+
   </div>
 
   <script>
+    // --- Navegación entre pasos ---
+    function goToStep(stepNumber) {
+      document.querySelectorAll('.step').forEach(el => el.classList.remove('active'));
+      document.getElementById('step' + stepNumber).classList.add('active');
+
+      // Inicializamos el canvas de la raspadita recién cuando se muestra el paso 3
+      // para que tome el tamaño exacto de la tarjeta
+      if (stepNumber === 3) {
+        setTimeout(initScratchCard, 50);
+      }
+    }
+
+    // --- Lógica de la pregunta (Paso 2) ---
+    function checkAnswer() {
+      const input = document.getElementById('answerInput').value.trim().toLowerCase();
+      const errorMsg = document.getElementById('errorMsg');
+
+      // 👇 Cambiá 'diciembre' por la respuesta correcta (siempre en minúscula)
+      const respuestaCorrecta = 'diciembre';
+
+      if (input === respuestaCorrecta) {
+        errorMsg.textContent = '';
+        goToStep(3);
+      } else {
+        errorMsg.textContent = 'Mmm, esa no es 😅 ¡Probá de nuevo!';
+      }
+    }
+
+    function handleEnter(e) {
+      if (e.key === 'Enter') checkAnswer();
+    }
+
+    // --- Lógica de la Raspadita (Paso 3) ---
     const canvas = document.getElementById('scratchCanvas');
     const ctx = canvas.getContext('2d');
     const wrapper = document.getElementById('scratchWrapper');
@@ -214,7 +341,6 @@
       canvas.width = rect.width;
       canvas.height = rect.height;
 
-      // Fondo metalizado rosa/plateado
       const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
       grad.addColorStop(0, '#f3d1dc');
       grad.addColorStop(0.5, '#e8e8e8');
@@ -222,7 +348,6 @@
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-      // Texto sobre la capa de raspado
       ctx.fillStyle = '#8c6d7a';
       ctx.font = '600 18px Poppins, sans-serif';
       ctx.textAlign = 'center';
@@ -273,12 +398,10 @@
       }
     }
 
-    // Eventos Mouse
     canvas.addEventListener('mousedown', (e) => { isDrawing = true; scratch(e); });
     window.addEventListener('mouseup', () => isDrawing = false);
     canvas.addEventListener('mousemove', scratch);
 
-    // Eventos Touch (celu)
     canvas.addEventListener('touchstart', (e) => { isDrawing = true; scratch(e); }, { passive: false });
     window.addEventListener('touchend', () => isDrawing = false);
     canvas.addEventListener('touchmove', scratch, { passive: false });
@@ -311,8 +434,7 @@
           y: Math.random() * -cCanvas.height,
           r: Math.random() * 6 + 4,
           d: Math.random() * 3 + 2,
-          color: colors[Math.floor(Math.random() * colors.length)],
-          tilt: Math.random() * 10 - 5
+          color: colors[Math.floor(Math.random() * colors.length)]
         });
       }
       animateConfetti();
@@ -334,8 +456,6 @@
       });
       if (confetti.length > 0) requestAnimationFrame(animateConfetti);
     }
-
-    initScratchCard();
   </script>
 </body>
 </html>
