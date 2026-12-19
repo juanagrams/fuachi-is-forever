@@ -26,7 +26,7 @@
       display: flex;
       justify-content: center;
       align-items: center;
-      background: url('https://i.pinimg.com/1200x/81/0d/99/810d99ffe5877efecbbf3fcceebd6d15.jpg') center/cover no-repeat fixed;
+      background: url('https://i.pinimg.com/1200x/23/aa/b5/23aab5144b63ead7165b762b184f7dce.jpg') center/cover no-repeat fixed;
       font-family: 'Poppins', sans-serif;
       color: var(--text-main);
       padding: 20px;
@@ -266,75 +266,4 @@
         isRevealed = true;
         canvas.style.opacity = '0';
         setTimeout(() => canvas.style.display = 'none', 600);
-        hintText.textContent = '¡Sorpresa! Que lo disfrutes mucho 💖';
-        copyBtn.style.display = 'inline-block';
-        launchConfetti();
-      }
-    }
-
-    // Eventos Mouse
-    canvas.addEventListener('mousedown', (e) => { isDrawing = true; scratch(e); });
-    window.addEventListener('mouseup', () => isDrawing = false);
-    canvas.addEventListener('mousemove', scratch);
-
-    // Eventos Touch (celu)
-    canvas.addEventListener('touchstart', (e) => { isDrawing = true; scratch(e); }, { passive: false });
-    window.addEventListener('touchend', () => isDrawing = false);
-    canvas.addEventListener('touchmove', scratch, { passive: false });
-
-    function copyCode() {
-      const code = document.getElementById('giftCode').innerText.replace('CODIGO: ', '');
-      navigator.clipboard.writeText(code).then(() => {
-        copyBtn.textContent = '¡Copiado! ✓';
-        setTimeout(() => copyBtn.textContent = 'Copiar código', 2000);
-      });
-    }
-
-    // --- Confeti sencillo ---
-    const cCanvas = document.getElementById('confettiCanvas');
-    const cCtx = cCanvas.getContext('2d');
-    let confetti = [];
-
-    function resizeConfetti() {
-      cCanvas.width = window.innerWidth;
-      cCanvas.height = window.innerHeight;
-    }
-    window.addEventListener('resize', resizeConfetti);
-    resizeConfetti();
-
-    function launchConfetti() {
-      const colors = ['#e06c9f', '#ffd6e5', '#f7b267', '#ffffff', '#c24d82'];
-      for (let i = 0; i < 80; i++) {
-        confetti.push({
-          x: Math.random() * cCanvas.width,
-          y: Math.random() * -cCanvas.height,
-          r: Math.random() * 6 + 4,
-          d: Math.random() * 3 + 2,
-          color: colors[Math.floor(Math.random() * colors.length)],
-          tilt: Math.random() * 10 - 5
-        });
-      }
-      animateConfetti();
-    }
-
-    function animateConfetti() {
-      cCtx.clearRect(0, 0, cCanvas.width, cCanvas.height);
-      confetti.forEach((p) => {
-        cCtx.fillStyle = p.color;
-        cCtx.beginPath();
-        cCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        cCtx.fill();
-        p.y += p.d;
-        p.x += Math.sin(p.y / 30) * 1.5;
-        if (p.y > cCanvas.height) {
-          p.y = -10;
-          p.x = Math.random() * cCanvas.width;
-        }
-      });
-      if (confetti.length > 0) requestAnimationFrame(animateConfetti);
-    }
-
-    initScratchCard();
-  </script>
-</body>
-</html>
+        hintText.textContent
