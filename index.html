@@ -262,17 +262,30 @@
       color: #333333;
     }
 
-    .sparkle {
+    /* Trail de glitter brillante */
+    .glitter-dot {
       position: fixed;
       pointer-events: none;
       z-index: 98;
-      font-size: 14px;
-      animation: fadeOut 0.6s linear forwards;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      animation: glitterFall 0.75s ease-out forwards;
     }
 
-    @keyframes fadeOut {
-      from { opacity: 1; transform: translateY(0); }
-      to { opacity: 0; transform: translateY(-14px); }
+    @keyframes glitterFall {
+      0% {
+        opacity: 1;
+        transform: translate(0, 0) scale(1);
+      }
+      50% {
+        opacity: 0.9;
+        transform: translate(var(--dx), 10px) scale(0.8);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(var(--dx), 26px) scale(0.1);
+      }
     }
   </style>
 </head>
@@ -289,7 +302,7 @@
     <tr>
       <td class="marquee-bar">
         <div class="marquee-text">
-          *** bienvenida fani!!! tengo un regalo para vos!! *** responde correctamente para recibir tu regalo jeje *** hecho con mucho amor x juana ***
+          *** bienvenida fani!!! tengo un regalo para vos!! *** responde la trivia para desbloquear tu gift card *** hecho con mucho amor x juana ***
         </div>
       </td>
     </tr>
@@ -312,8 +325,8 @@
           <hr class="divider">
 
           <p class="retro-text">
-            antes de ver tu <b>regalo</b> tenes que contestar <b>5 preguntas</b>.<br>
-            si contestas bien se desbloquea la <u>raspadita secreta muaajaja</u>!!
+            antes de ver tu <b>gift card</b> tenes que contestar <b>5 preguntas</b>.<br>
+            si contestas bien se desbloquea la <u>raspadita secreta</u>!!
           </p>
 
           <button type="button" class="btn-2007" id="btnStart">
@@ -352,7 +365,7 @@
           </div>
 
           <p class="retro-text">
-            respondiste todo bien!! CABRA raspa el recuadro de abajo para ver tu regalo:
+            respondiste todo bien!! raspa el recuadro de abajo para ver tu regalo:
           </p>
 
           <div class="scratch-wrapper" id="scratchWrapper">
@@ -562,16 +575,28 @@
       if (confetti.length > 0) requestAnimationFrame(animateConfetti);
     }
 
-    // --- Estrellitas al mover el mouse ---
+    // --- Glitter brillante al mover el mouse ---
     document.addEventListener('mousemove', (e) => {
-      if (Math.random() > 0.8) {
-        const sp = document.createElement('span');
-        sp.className = 'sparkle';
-        sp.textContent = ['✨', '💖', '★', '✿'][Math.floor(Math.random() * 4)];
-        sp.style.left = e.clientX + 'px';
-        sp.style.top = e.clientY + 'px';
-        document.body.appendChild(sp);
-        setTimeout(() => sp.remove(), 600);
+      const colors = ['#ff66cc', '#ffffff', '#ffff66', '#66e0ff', '#ffb3e6'];
+      for (let i = 0; i < 2; i++) {
+        const g = document.createElement('span');
+        g.className = 'glitter-dot';
+        const size = Math.random() * 4 + 3;
+        const color = colors[Math.floor(Math.random() * colors.length)];
+        const offsetX = (Math.random() - 0.5) * 18;
+        const offsetY = (Math.random() - 0.5) * 18;
+        const driftX = (Math.random() - 0.5) * 16;
+
+        g.style.width = size + 'px';
+        g.style.height = size + 'px';
+        g.style.left = (e.clientX + offsetX) + 'px';
+        g.style.top = (e.clientY + offsetY) + 'px';
+        g.style.backgroundColor = color;
+        g.style.boxShadow = `0 0 6px ${color}, 0 0 10px #ffffff`;
+        g.style.setProperty('--dx', driftX + 'px');
+
+        document.body.appendChild(g);
+        setTimeout(() => g.remove(), 750);
       }
     });
   </script>
