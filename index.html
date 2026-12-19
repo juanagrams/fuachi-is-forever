@@ -7,7 +7,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,500&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
   <style>
     :root {
-      --card-bg: rgba(255, 255, 255, 0.94);
+      --bg-color: #ffffff;
+      --card-bg: #ffffff;
       --accent: #e06c9f;
       --accent-dark: #c24d82;
       --text-main: #4a3b42;
@@ -25,40 +26,18 @@
       display: flex;
       justify-content: center;
       align-items: center;
-      background: url('https://i.pinimg.com/736x/38/e2/85/38e28567425026576aa64ec94a1dd4d6.jpg') center/cover no-repeat fixed;
+      background-color: var(--bg-color);
       font-family: 'Poppins', sans-serif;
       color: var(--text-main);
       padding: 20px;
       overflow: hidden;
-      position: relative;
-    }
-
-    /* Glitter animado de fondo */
-    canvas#glitterCanvas {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 1;
-    }
-
-    /* Confeti al descubrir el premio */
-    canvas#confettiCanvas {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 5;
     }
 
     .container {
       background: var(--card-bg);
-      backdrop-filter: blur(6px);
       padding: 36px 28px;
       border-radius: 24px;
-      box-shadow: 0 20px 50px rgba(224, 108, 159, 0.28);
+      box-shadow: 0 20px 50px rgba(224, 108, 159, 0.18);
       text-align: center;
       max-width: 400px;
       width: 100%;
@@ -112,7 +91,6 @@
     .prize {
       position: absolute;
       inset: 0;
-      z-index: 1;
       display: flex;
       flex-direction: column;
       justify-content: center;
@@ -152,11 +130,9 @@
       inset: 0;
       width: 100%;
       height: 100%;
-      z-index: 3;
       cursor: grab;
       touch-action: none;
       transition: opacity 0.6s ease;
-      display: block;
     }
 
     canvas#scratchCanvas:active {
@@ -188,11 +164,20 @@
       background: var(--accent-dark);
       transform: scale(1.04);
     }
+
+    /* Confeti de fondo */
+    canvas#confettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
   </style>
 </head>
 <body>
 
-  <canvas id="glitterCanvas"></canvas>
   <canvas id="confettiCanvas"></canvas>
 
   <div class="container">
@@ -202,244 +187,4 @@
 
     <div class="scratch-wrapper" id="scratchWrapper">
       <div class="prize">
-        <span class="prize-label">Vale por</span>
-        <div class="prize-amount">$50.000 en Zara</div>
-        <div class="prize-code" id="giftCode">CODIGO: REGALO-2026</div>
-      </div>
-      <canvas id="scratchCanvas"></canvas>
-    </div>
-
-    <p class="hint" id="hintText">Raspá para ver qué hay abajo...</p>
-    <button class="btn-copy" id="copyBtn" onclick="copyCode()">Copiar código</button>
-  </div>
-
-  <script>
-    // --- 1. Scratch card ---
-    const canvas = document.getElementById('scratchCanvas');
-    const ctx = canvas.getContext('2d');
-    const wrapper = document.getElementById('scratchWrapper');
-    const hintText = document.getElementById('hintText');
-    const copyBtn = document.getElementById('copyBtn');
-
-    let isDrawing = false;
-    let isRevealed = false;
-
-    function initScratchCard() {
-      const width = wrapper.clientWidth || 320;
-      const height = wrapper.clientHeight || 170;
-      canvas.width = width;
-      canvas.height = height;
-
-      ctx.globalCompositeOperation = 'source-over';
-
-      // Fondo metalizado rosa/plateado
-      const grad = ctx.createLinearGradient(0, 0, width, height);
-      grad.addColorStop(0, '#f3d1dc');
-      grad.addColorStop(0.5, '#e8e8e8');
-      grad.addColorStop(1, '#d9b3c0');
-      ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, width, height);
-
-      // Texto sobre la capa de raspado
-      ctx.fillStyle = '#8c6d7a';
-      ctx.font = '600 18px Poppins, sans-serif';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText('✨ RASPÁ ACÁ ✨', width / 2, height / 2);
-    }
-
-    function getPos(e) {
-      const rect = canvas.getBoundingClientRect();
-      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
-      return {
-        x: clientX - rect.left,
-        y: clientY - rect.top
-      };
-    }
-
-    function scratch(e) {
-      if (!isDrawing || isRevealed) return;
-      e.preventDefault();
-      const { x, y } = getPos(e);
-
-      ctx.globalCompositeOperation = 'destination-out';
-      ctx.beginPath();
-      ctx.arc(x, y, 24, 0, Math.PI * 2);
-      ctx.fill();
-
-      checkProgress();
-    }
-
-    function checkProgress() {
-      const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
-      const pixels = imageData.data;
-      let transparent = 0;
-      const total = pixels.length / 4;
-
-      for (let i = 3; i < pixels.length; i += 4) {
-        if (pixels[i] === 0) transparent++;
-      }
-
-      if ((transparent / total) > 0.45 && !isRevealed) {
-        isRevealed = true;
-        canvas.style.opacity = '0';
-        setTimeout(() => canvas.style.display = 'none', 600);
-        hintText.textContent = '¡Sorpresa! Que lo disfrutes mucho 💖';
-        copyBtn.style.display = 'inline-block';
-        launchConfetti();
-      }
-    }
-
-    canvas.addEventListener('mousedown', (e) => { isDrawing = true; scratch(e); });
-    window.addEventListener('mouseup', () => isDrawing = false);
-    canvas.addEventListener('mousemove', scratch);
-
-    canvas.addEventListener('touchstart', (e) => { isDrawing = true; scratch(e); }, { passive: false });
-    window.addEventListener('touchend', () => isDrawing = false);
-    canvas.addEventListener('touchmove', scratch, { passive: false });
-
-    function copyCode() {
-      const code = document.getElementById('giftCode').innerText.replace('CODIGO: ', '');
-      navigator.clipboard.writeText(code).then(() => {
-        copyBtn.textContent = '¡Copiado! ✓';
-        setTimeout(() => copyBtn.textContent = 'Copiar código', 2000);
-      });
-    }
-
-    // Se asegura de dibujar la capa apenas carga la página
-    window.addEventListener('load', initScratchCard);
-    initScratchCard();
-
-    // --- 2. Glitter animado en el fondo ---
-    const gCanvas = document.getElementById('glitterCanvas');
-    const gCtx = gCanvas.getContext('2d');
-    let sparkles = [];
-
-    function resizeGlitter() {
-      gCanvas.width = window.innerWidth;
-      gCanvas.height = window.innerHeight;
-    }
-    window.addEventListener('resize', resizeGlitter);
-    resizeGlitter();
-
-    function createSparkles() {
-      sparkles = [];
-      for (let i = 0; i < 90; i++) {
-        sparkles.push({
-          x: Math.random() * gCanvas.width,
-          y: Math.random() * gCanvas.height,
-          size: Math.random() * 3.5 + 1,
-          speedY: Math.random() * 0.4 + 0.1,
-          alpha: Math.random(),
-          fadeSpeed: Math.random() * 0.025 + 0.01,
-          growing: Math.random() > 0.5,
-          isStar: Math.random() > 0.65,
-          color: Math.random() > 0.35 ? '#ffffff' : '#ffe6f0'
-        });
-      }
-    }
-
-    function drawStar(context, x, y, r, color, alpha) {
-      context.save();
-      context.globalAlpha = alpha;
-      context.fillStyle = color;
-      context.shadowColor = '#ffffff';
-      context.shadowBlur = 8;
-      context.beginPath();
-      for (let i = 0; i < 4; i++) {
-        const angle = (i * Math.PI) / 2;
-        context.lineTo(x + Math.cos(angle) * r * 2.2, y + Math.sin(angle) * r * 2.2);
-        const midAngle = angle + Math.PI / 4;
-        context.lineTo(x + Math.cos(midAngle) * r * 0.45, y + Math.sin(midAngle) * r * 0.45);
-      }
-      context.closePath();
-      context.fill();
-      context.restore();
-    }
-
-    function animateGlitter() {
-      gCtx.clearRect(0, 0, gCanvas.width, gCanvas.height);
-
-      sparkles.forEach((s) => {
-        if (s.growing) {
-          s.alpha += s.fadeSpeed;
-          if (s.alpha >= 1) s.growing = false;
-        } else {
-          s.alpha -= s.fadeSpeed;
-          if (s.alpha <= 0.1) s.growing = true;
-        }
-
-        s.y += s.speedY;
-        if (s.y > gCanvas.height + 10) {
-          s.y = -10;
-          s.x = Math.random() * gCanvas.width;
-        }
-
-        if (s.isStar) {
-          drawStar(gCtx, s.x, s.y, s.size, s.color, s.alpha);
-        } else {
-          gCtx.save();
-          gCtx.globalAlpha = s.alpha;
-          gCtx.fillStyle = s.color;
-          gCtx.shadowColor = '#ffffff';
-          gCtx.shadowBlur = 6;
-          gCtx.beginPath();
-          gCtx.arc(s.x, s.y, s.size * 0.8, 0, Math.PI * 2);
-          gCtx.fill();
-          gCtx.restore();
-        }
-      });
-
-      requestAnimationFrame(animateGlitter);
-    }
-
-    createSparkles();
-    animateGlitter();
-
-    // --- 3. Confeti sencillo ---
-    const cCanvas = document.getElementById('confettiCanvas');
-    const cCtx = cCanvas.getContext('2d');
-    let confetti = [];
-
-    function resizeConfetti() {
-      cCanvas.width = window.innerWidth;
-      cCanvas.height = window.innerHeight;
-    }
-    window.addEventListener('resize', resizeConfetti);
-    resizeConfetti();
-
-    function launchConfetti() {
-      const colors = ['#e06c9f', '#ffd6e5', '#f7b267', '#ffffff', '#c24d82'];
-      for (let i = 0; i < 80; i++) {
-        confetti.push({
-          x: Math.random() * cCanvas.width,
-          y: Math.random() * -cCanvas.height,
-          r: Math.random() * 6 + 4,
-          d: Math.random() * 3 + 2,
-          color: colors[Math.floor(Math.random() * colors.length)],
-          tilt: Math.random() * 10 - 5
-        });
-      }
-      animateConfetti();
-    }
-
-    function animateConfetti() {
-      cCtx.clearRect(0, 0, cCanvas.width, cCanvas.height);
-      confetti.forEach((p) => {
-        cCtx.fillStyle = p.color;
-        cCtx.beginPath();
-        cCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        cCtx.fill();
-        p.y += p.d;
-        p.x += Math.sin(p.y / 30) * 1.5;
-        if (p.y > cCanvas.height) {
-          p.y = -10;
-          p.x = Math.random() * cCanvas.width;
-        }
-      });
-      if (confetti.length > 0) requestAnimationFrame(animateConfetti);
-    }
-  </script>
-</body>
-</html>
+        <span class="prize-label
