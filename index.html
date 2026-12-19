@@ -17,11 +17,26 @@
     body {
       margin: 0;
       padding: 20px 10px;
+      min-height: 100vh;
       background-color: #ffffff;
       color: #000000;
       font-family: "Times New Roman", Times, serif;
       text-align: center;
       overflow-x: hidden;
+      transition: background 0.5s ease;
+    }
+
+    /* Fondo arcoíris gigante para toda la pantalla al ganar */
+    body.rainbow-screen {
+      background: linear-gradient(135deg, #ff3399, #ff9933, #ffff66, #66ff99, #33ccff, #9966ff, #ff33cc);
+      background-size: 300% 300%;
+      animation: fullRainbowBg 6s ease infinite;
+    }
+
+    @keyframes fullRainbowBg {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
     }
 
     /* Glitter sobre toda la pantalla al ganar */
@@ -34,7 +49,7 @@
       z-index: 99;
     }
 
-    /* Arcoíris que aparece al revelar el premio */
+    /* Arcoíris en barra que aparece arriba al revelar el premio */
     .rainbow-banner {
       display: none;
       width: 100%;
@@ -361,7 +376,7 @@
     <tr>
       <td class="marquee-bar">
         <div class="marquee-text">
-          *** bienvenida fani!!! tengo un regalo para vos!! *** responde la trivia para desbloquear tu gift card *** hecho con mucho amor x juana ***
+          *** bienvenida fani!!! tengo un regalo para vos!! *** responde las preguntitas para desbloquear tu regalo *** hecho con mucho amor x juana ***
         </div>
       </td>
     </tr>
@@ -393,7 +408,7 @@
           </button>
         </div>
 
-        <!-- PASO 2: TRIVIA -->
+        <!-- PASO 2: HORA DE LAS PREGUNTITAS -->
         <div class="step" id="stepTrivia">
           <div class="gif-row">
             <img class="mini-gif" src="https://i.pinimg.com/originals/17/ae/56/17ae5628937bab5ea3c080b4ca53f50e.gif" alt="gif trivia 1">
@@ -416,7 +431,7 @@
           <!-- GIF de celebración por pregunta -->
           <div id="celebrationBox">
             <img id="celebrationGif" src="" alt="celebracion!">
-            <div id="celebrationText">CORRECTO!!! ✨</div>
+            <div id="celebrationText">CORRECTO!!</div>
           </div>
         </div>
 
@@ -440,7 +455,7 @@
 
           <div id="finalRainbowArc">
             <div class="rainbow-arc-bar"></div>
-            <div>🌈💖 ¡¡¡FELIZ REGALO, PRINCESA!!! 💖🌈</div>
+            <div>feliz navidad! jojojo</div>
           </div>
 
           <p class="feedback" id="scratchHint" style="color: #cc0066;">raspa con el mouse o el dedo...</p>
@@ -450,7 +465,7 @@
     </tr>
     <tr>
       <td class="footer-cell">
-        hecho con amor por juana &bull; 2007 vibes &bull; mejores vistas en internet explorer :)
+        hecho con amor por juana <3 mi corazón es tuyo
       </td>
     </tr>
   </table>
@@ -514,7 +529,7 @@
       if (val === correct) {
         isChecking = true;
         feedback.style.color = '#008000';
-        feedback.textContent = 'correcto!! :)';
+        feedback.textContent = 'correcto!! siempre tenés razon!! :)';
 
         // Mostrar GIF de celebración correspondiente a esta pregunta
         const cBox = document.getElementById('celebrationBox');
@@ -570,7 +585,7 @@
       ctx.font = 'bold 20px "Comic Sans MS", sans-serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.fillText('*** RASPA ACA ***', width / 2, height / 2);
+      ctx.fillText('*** RASPA ACÁ ***', width / 2, height / 2);
     }
 
     function getPos(e) {
@@ -606,9 +621,10 @@
       if ((transparent / total) > 0.42 && !isRevealed) {
         isRevealed = true;
         canvas.style.display = 'none';
-        scratchHint.textContent = 'sorpresa!! que lo disfrutes mucho fani!!';
+        scratchHint.textContent = 'sorpresa!! espero que lo disfrutes mucho en tus vacaciones fani!!';
         document.getElementById('rainbowTop').style.display = 'block';
         document.getElementById('finalRainbowArc').style.display = 'block';
+        document.body.classList.add('rainbow-screen');
         launchFinalGlitter();
       }
     }
